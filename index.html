@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6f3f1">
+<title>Feifeng · 个人作品集</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="assets/lotus.svg">
+</head>
+<body data-page="0" data-work="0">
+<canvas id="pond" aria-label="可交互的三维睡莲池"></canvas>
+<div id="wash" aria-hidden="true"></div>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="enter" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="leave" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5m-5 11v-5h5M9 20v-5H4"/></symbol>
+<symbol id="wave" viewBox="0 0 36 32"><g fill="none"><path d="M18 4s-4 5.3-4 8a4 4 0 0 0 8 0c0-2.8-4-8-4-8Z"/><path d="M12 15c-6 2.6-1.1 6.4 6 6.4s12-3.8 6-6.4M8 16.5C-2 20 4 26.8 18 26.8S38 20 28 16.5"/></g></symbol>
+</svg>
+<header>
+<a class="brand" href="#home" aria-label="Feifeng"><img src="assets/lotus.svg" alt="" width="44" height="44"><span class="name">Feifeng</span></a>
+<nav aria-label="主导航">
+<a href="#home" data-t="home" aria-current="page">首页</a><a href="#works" data-t="works">作品</a><a href="#about" data-t="about">关于</a>
+</nav>
+<div class="tools"><button id="lang" aria-label="English">EN</button><button id="full" aria-label="全屏"><svg><use href="#enter"/></svg></button></div>
+</header>
+<main>
+<section class="page intro current" id="home">
+  <div class="eyebrow"><i></i> PORTFOLIO&nbsp; 2026</div>
+  <h1 class="signature"><span class="name">Feifeng</span><img src="assets/feifeng.svg" alt="" width="774" height="272"></h1>
+  <p class="role"></p>
+  <a href="#works" class="cta lens"><span data-t="explore">探索作品</span><svg><use href="#arrow"/></svg></a>
+</section>
+<section class="page works" id="works" inert>
+  <div class="eyebrow"><i></i> SELECTED WORKS</div>
+  <div id="workCopy" aria-live="polite">
+    <div class="wtitle"><h2 id="workName"></h2><em id="englishName"></em></div>
+    <p id="desc"></p>
+  </div>
+  <button class="lens" id="inspect"><span data-t="open">进入作品</span><svg><use href="#arrow"/></svg></button>
+</section>
+<section class="page about" id="about" inert>
+  <div class="eyebrow"><i></i> ABOUT ME</div>
+  <h2 class="signature"><span class="name">Feifeng</span><img src="assets/feifeng.svg" alt="" width="774" height="272"></h2>
+  <p id="bio"></p>
+  <div class="mail"><a id="mail" href="mailto:wan.888@yeah.net"></a><button id="copy" aria-label="复制邮箱"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button></div>
+  <span id="copied" role="status"></span>
+</section>
+</main>
+<aside id="experience" inert aria-label="作品详情">
+  <div class="return-wrap"><button class="lens" id="return"><svg><use href="#arrow"/></svg><span data-t="back">返回作品</span></button></div>
+  <div class="details" aria-live="polite" aria-atomic="true">
+    <section class="detail-pane" id="profile" aria-labelledby="hello" inert>
+      <div class="eyebrow"><i></i> ABOUT ME</div>
+      <h2 id="hello"></h2>
+      <p class="prose" id="introText"></p>
+      <div class="signature" aria-hidden="true"><span class="name">Feifeng</span><img src="assets/feifeng.svg" alt="" width="774" height="272"></div>
+    </section>
+    <section class="detail-pane" id="github" aria-labelledby="repoName" inert>
+      <div class="eyebrow"><i></i> GITHUB <span class="dash"></span><a id="account" target="_blank" rel="noopener noreferrer"><span></span><svg><use href="#arrow"/></svg></a></div>
+      <h2 id="repoName" lang="en"></h2>
+      <p class="prose" id="repoText"></p>
+      <div class="repo-actions">
+        <a class="text-link" id="repoLink" target="_blank" rel="noopener noreferrer"><span data-t="repo">查看仓库</span><svg><use href="#arrow"/></svg></a>
+        <span id="language"></span>
+      </div>
+    </section>
+    <section class="detail-pane" id="game" aria-labelledby="gameName" inert>
+      <div class="eyebrow"><i></i> <span data-t="games">独立游戏</span></div>
+      <div class="wtitle"><h2 id="gameName" data-t="game">早高峰</h2><em>Morning Peak</em></div>
+      <p class="prose" id="gameText"></p>
+      <button id="showShots" aria-haspopup="dialog" aria-controls="gallery">
+        <span class="prints" aria-hidden="true"></span>
+        <span data-t="shots">浏览实机画面</span><svg><use href="#arrow"/></svg>
+      </button>
+      <p class="more-games" data-t="more">更多游戏正在制作中</p>
+    </section>
+  </div>
+  <div class="cycle" data-nopond>
+    <button class="prev" aria-label="上一个作品"><svg><use href="#arrow"/></svg></button>
+    <span class="index">01</span>
+    <button class="next" aria-label="下一个作品"><svg><use href="#arrow"/></svg></button>
+  </div>
+</aside>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+  <div class="gallery-head"><strong id="galleryTitle" data-t="game">早高峰</strong><button id="closeGallery" autofocus aria-label="关闭"><svg><use href="#close"/></svg></button></div>
+  <figure><img id="shot" alt=""><figcaption aria-live="polite"></figcaption></figure>
+  <div class="gallery-nav"><button id="before" aria-label="上一张"><svg><use href="#arrow"/></svg></button><span id="count"></span><button id="after" aria-label="下一张"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+<footer>
+  <button id="scroll"><span class="mouse"><b></b></span><span id="scrollText">向下滚动</span></button>
+  <div class="hint"><svg><use href="#wave"/></svg><span data-t="hint">划过水面，停留开花</span></div>
+</footer>
+<script src="profile.js"></script><script src="assets/pond.js"></script>
+</body></html>
